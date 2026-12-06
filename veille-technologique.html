@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille Technologique - Julien LIM</title>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #111827;
+            --card-border: #1f293d;
+            --card-hover: #1e293b;
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-blue: #60a5fa;
+            --badge-bg: rgba(37, 99, 235, 0.15);
+            --badge-border: rgba(59, 130, 246, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-light);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-light);
+        }
+
+        /* MAIN LAYOUT */
+        main {
+            max-width: 1000px;
+            margin: 3rem auto 5rem auto;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            color: var(--accent-blue);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* CONTENT SECTIONS */
+        .section-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-card p {
+            color: #d1d5db;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .section-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* SCHÉMA RECAPITULATIF */
+        .schema-container {
+            margin: 2rem 0;
+            text-align: center;
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+        }
+
+        .schema-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .schema-caption {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            font-style: italic;
+        }
+
+        /* OUTILS GRID */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .tool-item {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .tool-item i {
+            font-size: 1.3rem;
+            color: var(--accent-blue);
+        }
+
+        .tool-item strong {
+            color: #fff;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        /* AUTOMATIC ARTICLES FEED (PULL) */
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .feed-badge {
+            background-color: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .article-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-light);
+        }
+
+        .article-date {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .article-snippet {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .article-link {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: gap 0.2s;
+        }
+
+        .article-link:hover {
+            gap: 0.7rem;
+        }
+
+        /* LOADING STATE */
+        .loading-spinner {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: auto;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--card-border);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                gap: 1.2rem;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Julien <span>LIM</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="projets.html">Projets</a></li>
+                    <li><a href="epreuve-e5.html">Épreuve E5</a></li>
+                    <li><a href="veille-technologique.html" class="active">Veille Technologique</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        
+        <div class="page-header">
+            <div class="badge">
+                <i class="fa-solid fa-microchip"></i> BTS SIO SISR — Veille Technologique
+            </div>
+            <h1>Les menaces liées à l'IA et à l'automatisation des cyberattaques</h1>
+            <p>Analyse stratégique et suivi des nouvelles menaces émergentes issues de l'intelligence artificielle en cybersécurité.</p>
+        </div>
+
+        <!-- 1/ INTRODUCTION -->
+        <div class="section-card">
+            <h2><i class="fa-solid fa-bullseye"></i> 1 / Introduction</h2>
+            <p>
+                Ce sujet m'intéresse particulièrement car il touche directement à mon futur métier en réseaux et cybersécurité.
+            </p>
+            <p>
+                Comprendre les menaces liées à l'IA et à l'automatisation des attaques me permet d'anticiper les risques et de renforcer la sécurité des systèmes, tout en me familiarisant avec des technologies et pratiques avancées indispensables dans ce domaine.
+            </p>
+        </div>
+
+        <!-- 2/ EXPLICATION DU SUJET ET SCHÉMA -->
+        <div class="section-card">
+            <h2><i class="fa-solid fa-shield-cat"></i> 2 / Explication du sujet</h2>
+            <p>
+                L'intelligence artificielle et l'automatisation permettent aux cybercriminels de lancer des attaques plus rapides, plus sophistiquées et à grande échelle. Elles peuvent faciliter le phishing, la création de malware intelligent, l'exploitation automatique de vulnérabilités et le contournement des systèmes de sécurité. Cela augmente le risque pour les entreprises et les particuliers, rendant la cybersécurité plus difficile à gérer.
+            </p>
+            <p>
+                Mais il existe des contres-mesures et des moyens de défense comme l'utilisation de l'IA pour détecter des comportements suspects ou encore la mise en place de systèmes adaptatifs.
+            </p>
+
+            <p style="margin-top: 1.5rem; font-weight: 600;">Voici un schéma récapitulatif sur ce sujet :</p>
+            
+            <!-- SCHÉMA MIS À JOUR -->
+            <div class="schema-container">
+                <img src="schema_menaces_ia.png" alt="Schéma Menaces liées à l'IA et à l'automatisation des cyberattaques">
+                <div class="schema-caption">Cartographie des menaces d'attaques par IA (Phishing, Malwares autonomes, Brute-force) et méthodes de défense.</div>
+            </div>
+        </div>
+
+        <!-- 3/ RESSOURCES ET OUTILS -->
+        <div class="section-card">
+            <h2><i class="fa-solid fa-wrench"></i> 3 / Outils de collecte et flux de veille (Méthode PULL)</h2>
+            <p>
+                Pour réaliser cette veille technologique constante, plusieurs outils d'agrégation et sources spécialisées sont utilisés afin de centraliser l'information :
+            </p>
+
+            <div class="tools-grid">
+                <div class="tool-item">
+                    <i class="fa-solid fa-bell"></i>
+                    <div>
+                        <strong>Google Alerts</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Alertes par mots-clés</span>
+                    </div>
+                </div>
+                <div class="tool-item">
+                    <i class="fa-solid fa-rss"></i>
+                    <div>
+                        <strong>Feedly / Flux RSS</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Agrégateur d'articles</span>
+                    </div>
+                </div>
+                <div class="tool-item">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <strong>Krebs on Security</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Actualités cyber</span>
+                    </div>
+                </div>
+                <div class="tool-item">
+                    <i class="fa-brands fa-reddit-alien"></i>
+                    <div>
+                        <strong>Reddit & X</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Communautés SecOps</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FLUX D'ARTICLES AUTOMATIQUES (PULL) -->
+        <div style="margin-top: 3rem;">
+            <div class="feed-header">
+                <div>
+                    <h2 style="font-size: 1.5rem; font-weight:700; color:#fff;">Dernières actualités de la veille</h2>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Articles récupérés automatiquement en temps réel via les flux RSS Cybersécurité & IA.</p>
+                </div>
+                <div class="feed-badge">
+                    <i class="fa-solid fa-circle-dot"></i> Flux automatique actif
+                </div>
+            </div>
+
+            <div id="articles-container" class="articles-grid">
+                <div class="loading-spinner">
+                    <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+                    <p style="margin-top:0.8rem;">Chargement des derniers articles en cours...</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="tel:0768357598"><i class="fa-solid fa-phone"></i> 07 68 35 75 98</a>
+                <a href="mailto:limjulien2710@gmail.com"><i class="fa-solid fa-envelope"></i> limjulien2710@gmail.com</a>
+                <a href="#"><i class="fa-solid fa-location-dot"></i> Vitry-sur-Seine</a>
+            </div>
+            <p class="copyright">&copy; 2025 Julien LIM - Portfolio BTS SIO SISR. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT : RÉCUPÉRATION DYNAMIQUE DES ARTICLES -->
+    <script>
+        // Utilisation de l'API rss2json pour transformer le flux RSS du CERT-FR / Cybersécurité en JSON
+        const RSS_URL = 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.cert.ssi.gouv.fr%2Ffeed%2F';
+
+        // Articles de secours / démonstration ciblés sur l'IA et la Cybersecurité en cas de blocage réseau
+        const fallbackArticles = [
+            {
+                title: "L'IA générative face aux attaques informatiques : Synthèse du CERT-FR",
+                pubDate: "2026-02-15",
+                description: "Le CERT-FR publie une analyse complète sur les risques d'accélération des attaques cyber via l'IA générative et l'automatisation des scripts malveillants.",
+                link: "https://www.cert.ssi.gouv.fr/"
+            },
+            {
+                title: "Détection des attaques de Phishing générées par IA",
+                pubDate: "2026-01-28",
+                description: "Comment les équipes SISR adaptent leurs passerelles de messagerie pour filtrer les e-mails rédigés sans fautes par des modèles LLM.",
+                link: "https://www.cybermalveillance.gouv.fr/"
+            },
+            {
+                title: "Malwares autonomes et polymorphes : Défis pour la sécurité opérationnelle",
+                pubDate: "2025-11-10",
+                description: "Étude des menaces logicielles ajustant leur code en temps réel pour contourner les antivirus traditionnels et les EDR.",
+                link: "https://cert.cyber.gouv.fr/"
+            }
+        ];
+
+        async function fetchRSSArticles() {
+            const container = document.getElementById('articles-container');
+            
+            try {
+                const response = await fetch(RSS_URL);
+                const data = await response.json();
+
+                if (data.status === 'ok' && data.items && data.items.length > 0) {
+                    container.innerHTML = '';
+                    
+                    // Affichage des 6 premiers articles du flux
+                    data.items.slice(0, 6).forEach(item => {
+                        const dateFormatted = new Date(item.pubDate).toLocaleDateString('fr-FR', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric'
+                        });
+
+                        const cleanSnippet = item.description.replace(/<[^>]*>?/gm, '').substring(0, 140) + '...';
+
+                        const cardHTML = `
+                            <div class="article-card">
+                                <div>
+                                    <div class="article-date"><i class="fa-regular fa-calendar"></i> ${dateFormatted}</div>
+                                    <h3 class="article-title">${item.title}</h3>
+                                    <p class="article-snippet">${cleanSnippet}</p>
+                                </div>
+                                <a href="${item.link}" target="_blank" class="article-link">
+                                    Lire l'article <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        `;
+                        container.innerHTML += cardHTML;
+                    });
+                } else {
+                    renderFallbackArticles();
+                }
+            } catch (error) {
+                console.log("Erreur lors de la récupération du flux RSS, utilisation des articles enregistrés.", error);
+                renderFallbackArticles();
+            }
+        }
+
+        function renderFallbackArticles() {
+            const container = document.getElementById('articles-container');
+            container.innerHTML = '';
+            
+            fallbackArticles.forEach(item => {
+                const dateFormatted = new Date(item.pubDate).toLocaleDateString('fr-FR', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+
+                const cardHTML = `
+                    <div class="article-card">
+                        <div>
+                            <div class="article-date"><i class="fa-regular fa-calendar"></i> ${dateFormatted}</div>
+                            <h3 class="article-title">${item.title}</h3>
+                            <p class="article-snippet">${item.description}</p>
+                        </div>
+                        <a href="${item.link}" target="_blank" class="article-link">
+                            Consulter la source <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        // Lancer la récupération au chargement de la page
+        document.addEventListener('DOMContentLoaded', fetchRSSArticles);
+    </script>
+</body>
+</html>

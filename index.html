@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julien LIM - Portfolio BTS SIO SISR</title>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #111827;
+            --card-border: #1f293d;
+            --card-hover: #1e293b;
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-blue: #60a5fa;
+            --badge-bg: rgba(37, 99, 235, 0.15);
+            --badge-border: rgba(59, 130, 246, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-light);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-light);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            max-width: 900px;
+            margin: 4rem auto 2rem auto;
+            text-align: center;
+            padding: 0 1.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            color: var(--accent-blue);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--primary-light);
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .hero .bio-text {
+            color: #d1d5db;
+            font-size: 1.05rem;
+            max-width: 750px;
+            margin: 0 auto 2.5rem auto;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-muted);
+            background-color: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* STATS / DIPLÔMES EN TÊTE */
+        .stats-section {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 1.8rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-light);
+        }
+
+        .stat-card .number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card .label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* TIMELINE SECTION */
+        .timeline-section {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            color: #fff;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid var(--card-border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.45rem;
+            top: 0.2rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-location {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            font-style: italic;
+        }
+
+        .timeline-desc {
+            color: #d1d5db;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            background-color: var(--card-bg);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: auto;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--card-border);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                gap: 1.2rem;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Julien <span>LIM</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="projets.html">Projets</a></li>
+                    <li><a href="epreuve-e5.html">Épreuve E5</a></li>
+                    <!-- APRÈS -->
+                    <li><a href="veille-technologique.html">Veille Technologique</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero">
+            <div class="badge">
+                <i class="fa-solid fa-network-wired"></i> BTS SIO — Option SISR
+            </div>
+            <h1>Bonjour, je suis <span>Julien LIM</span></h1>
+            <p class="subtitle">Étudiant en réseaux, infrastructures informatiques et cybersécurité</p>
+            
+            <p class="bio-text">
+                Bonjour, je m'appelle Julien LIM, j'ai 24 ans et j'habite à Vitry-sur-Seine. 
+                Après un bac S, un DUT Mesures Physiques et une licence professionnelle en métrologie, 
+                j'ai travaillé 2 ans avant de me reconvertir vers l'informatique avec un BTS SIO. 
+                Je m'oriente vers l'option SISR pour me spécialiser dans la cybersécurité.
+            </p>
+
+            <div class="cta-buttons">
+                <a href="#parcours" class="btn btn-primary">
+                    <i class="fa-solid fa-folder-open"></i> Découvrir mon parcours
+                </a>
+                <a href="CV_BTS_SIO_2627.pdf" download="CV_Julien_LIM.pdf" class="btn btn-outline">
+                    <i class="fa-solid fa-file-arrow-down"></i> Télécharger mon CV
+                </a>
+            </div>
+        </section>
+
+        <!-- CARTE DES DIPLÔMES ET FORMATIONS -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">DUT</div>
+                    <div class="label">Mesures Physiques (2020 - 2022)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">Licence Pro</div>
+                    <div class="label">Métrologie & Qualité (2022 - 2023)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">BTS SIO</div>
+                    <div class="label">Option SISR (2025 - En cours)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE PARCOURS -->
+        <section class="timeline-section" id="parcours">
+            <h2 class="section-title">Diplômes et Formations</h2>
+
+            <div class="timeline">
+                
+                <!-- BTS SIO -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2025 — En cours</div>
+                    <h3 class="timeline-title">BTS SIO : Option SISR</h3>
+                    <div class="timeline-location">Lycée Charles de Foucauld - Paris 18</div>
+                    <div class="timeline-desc">
+                        Ce diplôme est axé sur les compétences techniques et professionnelles en informatique. J'ai choisi la spécialisation SISR, qui se concentre sur l'infrastructure informatique, les réseaux, les serveurs et la cybersécurité.
+                    </div>
+                </div>
+
+                <!-- LICENCE PRO -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2022 — 2023</div>
+                    <h3 class="timeline-title">Licence Professionnelle Métrologie, Qualité des Matériaux et Objets Finis (LP MQMOF)</h3>
+                    <div class="timeline-location">UPEC - Créteil</div>
+                    <div class="timeline-desc">
+                        Cette licence est axée sur les mesures précises, le contrôle de la qualité et les tests de matériaux afin de garantir la fiabilité des produits.
+                    </div>
+                </div>
+
+                <!-- DUT MESURES PHYSIQUES -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2020 — 2022</div>
+                    <h3 class="timeline-title">DUT Mesures Physiques</h3>
+                    <div class="timeline-location">UPEC - Créteil</div>
+                    <div class="timeline-desc">
+                        Ce diplôme est axé sur la métrologie et diverses sciences physiques, telles que la science nucléaire, l'électronique, la thermodynamique, etc...
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="tel:0768357598"><i class="fa-solid fa-phone"></i> 07 68 35 75 98</a>
+                <a href="mailto:limjulien2710@gmail.com"><i class="fa-solid fa-envelope"></i> limjulien2710@gmail.com</a>
+                <a href="#"><i class="fa-solid fa-location-dot"></i> Vitry-sur-Seine</a>
+            </div>
+            <p class="copyright">&copy; 2025 Julien LIM - Portfolio BTS SIO SISR. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
