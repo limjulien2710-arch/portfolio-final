@@ -555,7 +555,7 @@
         <div class="section-card">
             <h2><i class="fa-solid fa-magnifying-glass-chart"></i> 3 / Sélection et analyse d'articles clés (Méthode PULL)</h2>
             <p>
-                Dans le cadre d'une recherche active et ciblée, voici l'analyse de quatre publications majeures illustrant l'impact concret de l'IA sur l'exploitation des failles et la défense des infrastructures :
+                Dans le cadre d'une recherche active et ciblée, voici l'analyse de quatre publications majeures librement accessibles illustrant l'impact concret de l'IA sur l'exploitation des failles et la défense des infrastructures :
             </p>
 
             <div class="pull-grid">
@@ -563,21 +563,21 @@
                 <article class="pull-card">
                     <div>
                         <div class="pull-header">
-                            <span class="pull-source-badge">LeMagIT</span>
-                            <span class="pull-date"><i class="fa-regular fa-calendar"></i> Novembre 2026</span>
+                            <span class="pull-source-badge">The Hacker News</span>
+                            <span class="pull-date"><i class="fa-regular fa-calendar"></i> 11 Décembre 2026</span>
                         </div>
-                        <h3>Les agents IA autonomes utilisés pour la découverte et l'exploitation de failles</h3>
+                        <h3>Fonctionnement d'un agent IA autonome lors d'un test d'intrusion automatisé</h3>
                         <p class="pull-summary">
-                            L'essor des frameworks agentiques offensifs (comme Artex) marque un tournant : les attaquants utilisent désormais des agents autonomes capables d'enchaîner reconnaissance, écriture d'exploits et tests d'intrusion sans intervention humaine constante.
+                            Analyse détaillée du raisonnement d'un agent IA offensif (Pentera Apps) : cartographie automatique des points d'accès d'un serveur, détection d'une faille logique, forge d'un jeton d'administration (JWT) et création d'un script d'exploitation reproductible sans aide humaine.
                         </p>
                     </div>
                     <div>
                         <div class="sisr-impact">
                             <strong><i class="fa-solid fa-server"></i> Impact infrastructure SISR</strong>
-                            Réduction drastique du délai entre la publication d'une CVE et son exploitation active → nécessité d'automatiser le <em>patch management</em> et d'appliquer du <em>virtual patching</em> sur les pare-feux/WAF.
+                            Les attaques enchaînent désormais reconnaissance et exploitation en quelques minutes → nécessité d'appliquer le moindre privilège, de valider strictement les jetons côté serveur et d'utiliser un WAF.
                         </div>
-                        <a href="https://www.lemagit.fr/" target="_blank" rel="noopener noreferrer" class="article-link">
-                            Consulter la source <i class="fa-solid fa-arrow-right"></i>
+                        <a href="https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html" target="_blank" rel="noopener noreferrer" class="article-link">
+                            Consulter l'article <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
                 </article>
@@ -586,21 +586,21 @@
                 <article class="pull-card">
                     <div>
                         <div class="pull-header">
-                            <span class="pull-source-badge">Google Project Zero & Anthropic</span>
-                            <span class="pull-date"><i class="fa-regular fa-calendar"></i> Novembre 2026</span>
+                            <span class="pull-source-badge">Google Project Zero</span>
+                            <span class="pull-date"><i class="fa-regular fa-calendar"></i> 13 Novembre 2026</span>
                         </div>
-                        <h3>Le raccourcissement des délais de divulgation face à la vitesse de l'IA</h3>
+                        <h3>Réduction des délais de divulgation des failles face à la vitesse de l'IA</h3>
                         <p class="pull-summary">
-                            La règle historique des 90 jours accordés aux éditeurs avant la divulgation publique d'une faille est remise en question, car les modèles d'IA permettent désormais aux chercheurs comme aux attaquants de redécouvrir les vulnérabilités bien plus vite.
+                            Face à la capacité des modèles IA à découvrir et rétro-ingénierer des vulnérabilités à partir des correctifs, Google Project Zero abandonne le délai historique de 90 jours pour passer progressivement à 60 jours (2027) puis 30 jours (2028).
                         </p>
                     </div>
                     <div>
                         <div class="sisr-impact">
                             <strong><i class="fa-solid fa-server"></i> Impact infrastructure SISR</strong>
-                            La fenêtre d'exposition des serveurs et applicatifs se réduit : les administrateurs doivent prioriser les failles critiques exposées sur Internet et renforcer la segmentation réseau.
+                            La fenêtre d'exposition entre un correctif et une attaque active devient quasi nulle → obligation d'automatiser le <em>patch management</em> et de segmenter les serveurs exposés.
                         </div>
-                        <a href="https://googleprojectzero.blogspot.com/" target="_blank" rel="noopener noreferrer" class="article-link">
-                            Consulter la source <i class="fa-solid fa-arrow-right"></i>
+                        <a href="https://projectzero.google/2026/11/disclosure-policy.html" target="_blank" rel="noopener noreferrer" class="article-link">
+                            Consulter l'article <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
                 </article>
@@ -614,16 +614,16 @@
                         </div>
                         <h3>Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie</h3>
                         <p class="pull-summary">
-                            L'Agence nationale de la sécurité des systèmes d'information publie une analyse officielle évaluant l'effet des récentes avancées en intelligence artificielle sur la robustesse des mécanismes cryptographiques et les normes de sécurité.
+                            L'Agence nationale de la sécurité des systèmes d'information évalue l'effet des récentes avancées mathématiques de l'IA sur les algorithmes de chiffrement et appelle les organisations à renforcer la crypto-agilité et la transition post-quantique.
                         </p>
                     </div>
                     <div>
                         <div class="sisr-impact">
                             <strong><i class="fa-solid fa-server"></i> Impact infrastructure SISR</strong>
-                            Suivi des recommandations officielles françaises pour maintenir à jour les protocoles de chiffrement (TLS, VPN, certificats) et anticiper les évolutions normatives du SI.
+                            Suivi des recommandations officielles françaises pour maintenir à jour les protocoles de chiffrement (TLS, VPN IPsec, certificats) et anticiper les évolutions normatives du SI.
                         </div>
-                        <a href="https://cyber.gouv.fr/" target="_blank" rel="noopener noreferrer" class="article-link">
-                            Consulter la source <i class="fa-solid fa-arrow-right"></i>
+                        <a href="https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/" target="_blank" rel="noopener noreferrer" class="article-link">
+                            Consulter l'article <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
                 </article>
@@ -632,21 +632,21 @@
                 <article class="pull-card">
                     <div>
                         <div class="pull-header">
-                            <span class="pull-source-badge">LeMagIT</span>
-                            <span class="pull-date"><i class="fa-regular fa-calendar"></i> Octobre / Novembre 2026</span>
+                            <span class="pull-source-badge">BleepingComputer / Wazuh</span>
+                            <span class="pull-date"><i class="fa-regular fa-calendar"></i> 10 Décembre 2026</span>
                         </div>
-                        <h3>L'automatisation de la défense dans les SOC pour contrer le volume d'attaques</h3>
+                        <h3>Détection proactive (Threat Hunting) avec un SIEM/XDR face aux menaces furtives</h3>
                         <p class="pull-summary">
-                            Face à l'augmentation du volume et de la vitesse des attaques automatisées, les centres opérationnels de sécurité (SOC) intègrent l'IA pour accélérer le triage des alertes, corréler les événements et sécuriser la chaîne logistique logicielle.
+                            Les attaquants utilisent désormais des identifiants légitimes et des outils natifs du système pour contourner les antivirus classiques. L'article détaille comment la corrélation de logs et le <em>threat hunting</em> sur Wazuh permettent de repérer ces comportements anormaux.
                         </p>
                     </div>
                     <div>
                         <div class="sisr-impact">
                             <strong><i class="fa-solid fa-server"></i> Impact infrastructure SISR</strong>
-                            Les antivirus classiques à signatures sont dépassés ; le déploiement de sondes EDR/XDR et de SIEM capables d'analyser les comportements anormaux en temps réel devient indispensable.
+                            Centralisation des journaux (Sysmon, audit Linux, cloud) et déploiement d'un SIEM/XDR open source (comme Wazuh) pour détecter les intrusions sans signature malveillante.
                         </div>
-                        <a href="https://www.lemagit.fr/" target="_blank" rel="noopener noreferrer" class="article-link">
-                            Consulter la source <i class="fa-solid fa-arrow-right"></i>
+                        <a href="https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/" target="_blank" rel="noopener noreferrer" class="article-link">
+                            Consulter l'article <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
                 </article>
@@ -669,13 +669,6 @@
                     </div>
                 </div>
                 <div class="tool-item">
-                    <i class="fa-solid fa-server"></i>
-                    <div>
-                        <strong>LeMagIT</strong>
-                        <span style="font-size:0.8rem; color:var(--text-muted);">Infra, réseaux & cyber</span>
-                    </div>
-                </div>
-                <div class="tool-item">
                     <i class="fa-solid fa-bug"></i>
                     <div>
                         <strong>BleepingComputer</strong>
@@ -686,7 +679,14 @@
                     <i class="fa-solid fa-rss"></i>
                     <div>
                         <strong>The Hacker News</strong>
-                        <span style="font-size:0.8rem; color:var(--text-muted);">Veille cyber internationale</span>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Veille cyber & IA</span>
+                    </div>
+                </div>
+                <div class="tool-item">
+                    <i class="fa-solid fa-code-branch"></i>
+                    <div>
+                        <strong>Google Project Zero</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Recherche de vulnérabilités</span>
                     </div>
                 </div>
             </div>
@@ -730,7 +730,6 @@
     <script>
         const FEEDS = [
             { name: "CERT-FR", url: "https://cert.cyber.gouv.fr/feed/" },
-            { name: "LeMagIT", url: "https://www.lemagit.fr/rss/ContentSyndication.xml" },
             { name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/" },
             { name: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews" }
         ];
@@ -744,25 +743,25 @@
 
         const fallbackArticles = [
             {
-                title: "Agents IA offensifs et exploitation accélérée des vulnérabilités",
-                source: "LeMagIT",
-                pubDate: "2026-11-18",
-                description: "L'essor d'agents capables d'enchaîner reconnaissance et tests d'exploitation réduit la fenêtre de réaction des administrateurs face aux nouvelles failles.",
-                link: "https://www.lemagit.fr/"
+                title: "Inside Pentera Apps: How an AI Agent Reasons Through an Attack",
+                source: "The Hacker News",
+                pubDate: "2026-12-11",
+                description: "Démonstration étape par étape de la manière dont un agent IA autonome cartographie une application, exploite une faille logique et contourne l'authentification.",
+                link: "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html"
             },
             {
-                title: "Avis sur les avancées liées à l'IA et enjeux de sécurité / cryptographie",
+                title: "Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie",
                 source: "CERT-FR / ANSSI",
                 pubDate: "2026-12-04",
                 description: "Suivi des publications techniques et recommandations officielles sur l'impact des évolutions liées à l'IA sur la sécurité des systèmes.",
-                link: "https://cert.cyber.gouv.fr/"
+                link: "https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/"
             },
             {
-                title: "Détection comportementale et télémétrie face aux attaques automatisées",
+                title: "Threat hunting with Wazuh: Finding threats that evade detection",
                 source: "BleepingComputer",
-                pubDate: "2026-11-25",
-                description: "Pourquoi la corrélation d'événements (SIEM/EDR), la segmentation réseau et la gestion rapide des correctifs deviennent déterminantes.",
-                link: "https://www.bleepingcomputer.com/"
+                pubDate: "2026-12-10",
+                description: "Comment la corrélation d'événements et la chasse proactive aux menaces permettent de détecter les attaques furtives contournant les alertes classiques.",
+                link: "https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/"
             }
         ];
 
