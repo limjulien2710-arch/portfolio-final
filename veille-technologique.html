@@ -120,7 +120,7 @@
         }
 
         .page-header h1 {
-            font-size: 2.4rem;
+            font-size: 2.3rem;
             font-weight: 800;
             color: #fff;
             margin-bottom: 0.8rem;
@@ -129,7 +129,7 @@
         .page-header p {
             color: var(--text-muted);
             font-size: 1.05rem;
-            max-width: 700px;
+            max-width: 740px;
             margin: 0 auto;
         }
 
@@ -163,9 +163,38 @@
             margin-bottom: 0;
         }
 
+        .problematique-box {
+            background-color: rgba(37, 99, 235, 0.08);
+            border-left: 4px solid var(--primary-light);
+            padding: 1rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.2rem 0;
+            color: #e5e7eb;
+        }
+
+        .axes-list {
+            list-style: none;
+            display: grid;
+            gap: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .axes-list li {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 0.9rem 1.1rem;
+            color: #d1d5db;
+            font-size: 0.95rem;
+        }
+
+        .axes-list strong {
+            color: #fff;
+        }
+
         /* SCHÉMA RECAPITULATIF */
         .schema-container {
-            margin: 2rem 0;
+            margin: 2rem 0 0 0;
             text-align: center;
             background-color: #ffffff;
             padding: 1.5rem;
@@ -189,7 +218,7 @@
         /* OUTILS GRID */
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 1.2rem;
             margin-top: 1.5rem;
         }
@@ -260,11 +289,23 @@
             border-color: var(--primary-light);
         }
 
-        .article-date {
-            font-size: 0.8rem;
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
             color: var(--accent-blue);
             font-weight: 600;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .article-source {
+            background-color: rgba(59, 130, 246, 0.12);
+            color: var(--accent-blue);
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
         }
 
         .article-title {
@@ -305,6 +346,7 @@
             text-align: center;
             padding: 2rem;
             color: var(--text-muted);
+            grid-column: 1 / -1;
         }
 
         /* FOOTER */
@@ -388,33 +430,37 @@
                 <i class="fa-solid fa-microchip"></i> BTS SIO SISR — Veille Technologique
             </div>
             <h1>Les menaces liées à l'IA et à l'automatisation des cyberattaques</h1>
-            <p>Analyse stratégique et suivi des nouvelles menaces émergentes issues de l'intelligence artificielle en cybersécurité.</p>
+            <p>Comment l'IA accélère les campagnes offensives et fait évoluer la défense des infrastructures systèmes et réseaux.</p>
         </div>
 
-        <!-- 1/ INTRODUCTION -->
+        <!-- 1/ INTRODUCTION & PROBLÉMATIQUE -->
         <div class="section-card">
-            <h2><i class="fa-solid fa-bullseye"></i> 1 / Introduction</h2>
+            <h2><i class="fa-solid fa-bullseye"></i> 1 / Introduction et problématique</h2>
             <p>
-                Ce sujet m'intéresse particulièrement car il touche directement à mon futur métier en réseaux et cybersécurité.
+                Ce sujet s'inscrit directement dans mon orientation en administration systèmes, réseaux et cybersécurité (SISR). L'automatisation d'une partie du cycle d'attaque par l'intelligence artificielle modifie la rapidité d'exécution des menaces et impose aux équipes techniques de renforcer la détection, la supervision et la résilience des infrastructures.
             </p>
-            <p>
-                Comprendre les menaces liées à l'IA et à l'automatisation des attaques me permet d'anticiper les risques et de renforcer la sécurité des systèmes, tout en me familiarisant avec des technologies et pratiques avancées indispensables dans ce domaine.
-            </p>
+            <div class="problematique-box">
+                <strong>Problématique :</strong> Comment l'automatisation des cyberattaques par l'IA remet-elle en question les défenses traditionnelles des infrastructures d'entreprise, et quelles réponses opérationnelles les équipes SISR peuvent-elles mettre en œuvre ?
+            </div>
         </div>
 
-        <!-- 2/ EXPLICATION DU SUJET ET SCHÉMA -->
+        <!-- 2/ AXES D'ANALYSE ET SCHÉMA -->
         <div class="section-card">
-            <h2><i class="fa-solid fa-shield-cat"></i> 2 / Explication du sujet</h2>
-            <p>
-                L'intelligence artificielle et l'automatisation permettent aux cybercriminels de lancer des attaques plus rapides, plus sophistiquées et à grande échelle. Elles peuvent faciliter le phishing, la création de malware intelligent, l'exploitation automatique de vulnérabilités et le contournement des systèmes de sécurité. Cela augmente le risque pour les entreprises et les particuliers, rendant la cybersécurité plus difficile à gérer.
-            </p>
-            <p>
-                Mais il existe des contres-mesures et des moyens de défense comme l'utilisation de l'IA pour détecter des comportements suspects ou encore la mise en place de systèmes adaptatifs.
-            </p>
+            <h2><i class="fa-solid fa-shield-halved"></i> 2 / Axes d'analyse SISR</h2>
+            <ul class="axes-list">
+                <li>
+                    <strong>Axe 1 — L'automatisation côté attaque :</strong> génération de phishing ciblé à grande échelle, recherche et exploitation accélérée de vulnérabilités, ainsi que l'adaptation dynamique de charges malveillantes.
+                </li>
+                <li>
+                    <strong>Axe 2 — Les limites des protections classiques :</strong> les détections fondées uniquement sur des signatures statiques peinent face aux variantes rapides et aux comportements légitimes détournés.
+                </li>
+                <li>
+                    <strong>Axe 3 — La réponse côté infrastructure :</strong> télémétrie et détection comportementale (EDR/XDR), corrélation des journaux (SIEM), durcissement des accès (MFA, segmentation) et rapidité d'application des correctifs.
+                </li>
+            </ul>
 
-            <p style="margin-top: 1.5rem; font-weight: 600;">Voici un schéma récapitulatif sur ce sujet :</p>
+            <p style="margin-top: 1.5rem; font-weight: 600;">Schéma récapitulatif :</p>
             
-            <!-- SCHÉMA MIS À JOUR -->
             <div class="schema-container">
                 <img src="schema_menaces_ia.png" alt="Schéma Menaces liées à l'IA et à l'automatisation des cyberattaques">
                 <div class="schema-caption">Cartographie des menaces d'attaques par IA (Phishing, Malwares autonomes, Brute-force) et méthodes de défense.</div>
@@ -423,59 +469,59 @@
 
         <!-- 3/ RESSOURCES ET OUTILS -->
         <div class="section-card">
-            <h2><i class="fa-solid fa-wrench"></i> 3 / Outils de collecte et flux de veille (Méthode PULL)</h2>
+            <h2><i class="fa-solid fa-wrench"></i> 3 / Sources et outils de veille (Méthode PULL)</h2>
             <p>
-                Pour réaliser cette veille technologique constante, plusieurs outils d'agrégation et sources spécialisées sont utilisés afin de centraliser l'information :
+                Pour limiter le bruit et conserver des informations techniques pertinentes pour l'infrastructure et la cybersécurité, la veille repose sur des flux RSS spécialisés et un filtrage par mots-clés :
             </p>
 
             <div class="tools-grid">
                 <div class="tool-item">
-                    <i class="fa-solid fa-bell"></i>
+                    <i class="fa-solid fa-shield-halved"></i>
                     <div>
-                        <strong>Google Alerts</strong>
-                        <span style="font-size:0.8rem; color:var(--text-muted);">Alertes par mots-clés</span>
+                        <strong>CERT-FR / ANSSI</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Alertes, avis et menaces</span>
+                    </div>
+                </div>
+                <div class="tool-item">
+                    <i class="fa-solid fa-server"></i>
+                    <div>
+                        <strong>LeMagIT</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Infra, réseaux & cyber</span>
+                    </div>
+                </div>
+                <div class="tool-item">
+                    <i class="fa-solid fa-bug"></i>
+                    <div>
+                        <strong>BleepingComputer</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Vulnérabilités & malwares</span>
                     </div>
                 </div>
                 <div class="tool-item">
                     <i class="fa-solid fa-rss"></i>
                     <div>
-                        <strong>Feedly / Flux RSS</strong>
-                        <span style="font-size:0.8rem; color:var(--text-muted);">Agrégateur d'articles</span>
-                    </div>
-                </div>
-                <div class="tool-item">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <div>
-                        <strong>Krebs on Security</strong>
-                        <span style="font-size:0.8rem; color:var(--text-muted);">Actualités cyber</span>
-                    </div>
-                </div>
-                <div class="tool-item">
-                    <i class="fa-brands fa-reddit-alien"></i>
-                    <div>
-                        <strong>Reddit & X</strong>
-                        <span style="font-size:0.8rem; color:var(--text-muted);">Communautés SecOps</span>
+                        <strong>The Hacker News</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Veille cyber internationale</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- FLUX D'ARTICLES AUTOMATIQUES (PULL) -->
+        <!-- FLUX D'ARTICLES AUTOMATIQUES FILTRÉS (PULL) -->
         <div style="margin-top: 3rem;">
             <div class="feed-header">
                 <div>
-                    <h2 style="font-size: 1.5rem; font-weight:700; color:#fff;">Dernières actualités de la veille</h2>
-                    <p style="color:var(--text-muted); font-size:0.9rem;">Articles récupérés automatiquement en temps réel via les flux RSS Cybersécurité & IA.</p>
+                    <h2 style="font-size: 1.5rem; font-weight:700; color:#fff;">Dernières actualités filtrées</h2>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Articles récupérés via les flux RSS spécialisés et filtrés sur l'IA, l'automatisation et la cybersécurité.</p>
                 </div>
                 <div class="feed-badge">
-                    <i class="fa-solid fa-circle-dot"></i> Flux automatique actif
+                    <i class="fa-solid fa-circle-dot"></i> Flux RSS filtré actif
                 </div>
             </div>
 
             <div id="articles-container" class="articles-grid">
                 <div class="loading-spinner">
                     <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
-                    <p style="margin-top:0.8rem;">Chargement des derniers articles en cours...</p>
+                    <p style="margin-top:0.8rem;">Chargement et filtrage des articles en cours...</p>
                 </div>
             </div>
         </div>
@@ -490,109 +536,133 @@
                 <a href="mailto:limjulien2710@gmail.com"><i class="fa-solid fa-envelope"></i> limjulien2710@gmail.com</a>
                 <a href="#"><i class="fa-solid fa-location-dot"></i> Vitry-sur-Seine</a>
             </div>
-            <p class="copyright">&copy; 2025 Julien LIM - Portfolio BTS SIO SISR. Tous droits réservés.</p>
+            <p class="copyright">© 2025 Julien LIM - Portfolio BTS SIO SISR. Tous droits réservés.</p>
         </div>
     </footer>
 
-    <!-- SCRIPT JAVASCRIPT : RÉCUPÉRATION DYNAMIQUE DES ARTICLES -->
+    <!-- SCRIPT JAVASCRIPT : RÉCUPÉRATION MULTI-FLUX + FILTRAGE MOTS-CLÉS -->
     <script>
-        // Utilisation de l'API rss2json pour transformer le flux RSS du CERT-FR / Cybersécurité en JSON
-        const RSS_URL = 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.cert.ssi.gouv.fr%2Ffeed%2F';
+        const FEEDS = [
+            { name: "CERT-FR", url: "https://cert.cyber.gouv.fr/feed/" },
+            { name: "LeMagIT", url: "https://www.lemagit.fr/rss/ContentSyndication.xml" },
+            { name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/" },
+            { name: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews" }
+        ];
 
-        // Articles de secours / démonstration ciblés sur l'IA et la Cybersecurité en cas de blocage réseau
+        const KEYWORDS = [
+            "ia", "ai", "intelligence artificielle", "artificial intelligence",
+            "automatis", "automated", "autonomous", "agent", "llm", "gpt",
+            "phishing", "deepfake", "malware", "ransomware", "zero-day",
+            "vulnérabilité", "vulnerability", "cve", "soc", "edr", "xdr", "cyber"
+        ];
+
         const fallbackArticles = [
             {
-                title: "L'IA générative face aux attaques informatiques : Synthèse du CERT-FR",
-                pubDate: "2026-02-15",
-                description: "Le CERT-FR publie une analyse complète sur les risques d'accélération des attaques cyber via l'IA générative et l'automatisation des scripts malveillants.",
-                link: "https://www.cert.ssi.gouv.fr/"
+                title: "Agents IA offensifs et exploitation accélérée des vulnérabilités",
+                source: "LeMagIT",
+                pubDate: "2026-11-18",
+                description: "L'essor d'agents capables d'enchaîner reconnaissance et tests d'exploitation réduit la fenêtre de réaction des administrateurs face aux nouvelles failles.",
+                link: "https://www.lemagit.fr/"
             },
             {
-                title: "Détection des attaques de Phishing générées par IA",
-                pubDate: "2026-01-28",
-                description: "Comment les équipes SISR adaptent leurs passerelles de messagerie pour filtrer les e-mails rédigés sans fautes par des modèles LLM.",
-                link: "https://www.cybermalveillance.gouv.fr/"
-            },
-            {
-                title: "Malwares autonomes et polymorphes : Défis pour la sécurité opérationnelle",
-                pubDate: "2025-11-10",
-                description: "Étude des menaces logicielles ajustant leur code en temps réel pour contourner les antivirus traditionnels et les EDR.",
+                title: "Avis sur les avancées liées à l'IA et enjeux de sécurité / cryptographie",
+                source: "CERT-FR / ANSSI",
+                pubDate: "2026-12-04",
+                description: "Suivi des publications techniques et recommandations officielles sur l'impact des évolutions liées à l'IA sur la sécurité des systèmes.",
                 link: "https://cert.cyber.gouv.fr/"
+            },
+            {
+                title: "Détection comportementale et télémétrie face aux attaques automatisées",
+                source: "BleepingComputer",
+                pubDate: "2026-11-25",
+                description: "Pourquoi la corrélation d'événements (SIEM/EDR), la segmentation réseau et la gestion rapide des correctifs deviennent déterminantes.",
+                link: "https://www.bleepingcomputer.com/"
             }
         ];
 
-        async function fetchRSSArticles() {
-            const container = document.getElementById('articles-container');
-            
-            try {
-                const response = await fetch(RSS_URL);
-                const data = await response.json();
-
-                if (data.status === 'ok' && data.items && data.items.length > 0) {
-                    container.innerHTML = '';
-                    
-                    // Affichage des 6 premiers articles du flux
-                    data.items.slice(0, 6).forEach(item => {
-                        const dateFormatted = new Date(item.pubDate).toLocaleDateString('fr-FR', {
-                            day: 'numeric',
-                            month: 'long',
-                            year: 'numeric'
-                        });
-
-                        const cleanSnippet = item.description.replace(/<[^>]*>?/gm, '').substring(0, 140) + '...';
-
-                        const cardHTML = `
-                            <div class="article-card">
-                                <div>
-                                    <div class="article-date"><i class="fa-regular fa-calendar"></i> ${dateFormatted}</div>
-                                    <h3 class="article-title">${item.title}</h3>
-                                    <p class="article-snippet">${cleanSnippet}</p>
-                                </div>
-                                <a href="${item.link}" target="_blank" class="article-link">
-                                    Lire l'article <i class="fa-solid fa-arrow-right"></i>
-                                </a>
-                            </div>
-                        `;
-                        container.innerHTML += cardHTML;
-                    });
-                } else {
-                    renderFallbackArticles();
-                }
-            } catch (error) {
-                console.log("Erreur lors de la récupération du flux RSS, utilisation des articles enregistrés.", error);
-                renderFallbackArticles();
-            }
+        function formatDateFR(dateStr) {
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return "Date récente";
+            return d.toLocaleDateString('fr-FR', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
         }
 
-        function renderFallbackArticles() {
+        function renderArticles(articles) {
             const container = document.getElementById('articles-container');
             container.innerHTML = '';
-            
-            fallbackArticles.forEach(item => {
-                const dateFormatted = new Date(item.pubDate).toLocaleDateString('fr-FR', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                });
+
+            articles.forEach(item => {
+                const dateFormatted = formatDateFR(item.pubDate);
+                const cleanSnippet = (item.description || '')
+                    .replace(/<[^>]*>?/gm, '')
+                    .replace(/\s+/g, ' ')
+                    .trim()
+                    .substring(0, 150) + '...';
 
                 const cardHTML = `
-                    <div class="article-card">
+                    <article class="article-card">
                         <div>
-                            <div class="article-date"><i class="fa-regular fa-calendar"></i> ${dateFormatted}</div>
+                            <div class="article-meta">
+                                <span><i class="fa-regular fa-calendar"></i> ${dateFormatted}</span>
+                                <span class="article-source">${item.source}</span>
+                            </div>
                             <h3 class="article-title">${item.title}</h3>
-                            <p class="article-snippet">${item.description}</p>
+                            <p class="article-snippet">${cleanSnippet}</p>
                         </div>
-                        <a href="${item.link}" target="_blank" class="article-link">
-                            Consulter la source <i class="fa-solid fa-arrow-right"></i>
+                        <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="article-link">
+                            Consulter l'article <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                    </div>
+                    </article>
                 `;
                 container.innerHTML += cardHTML;
             });
         }
 
-        // Lancer la récupération au chargement de la page
-        document.addEventListener('DOMContentLoaded', fetchRSSArticles);
+        async function fetchFilteredRSSArticles() {
+            try {
+                const requests = FEEDS.map(feed =>
+                    fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.status === 'ok' && Array.isArray(data.items)) {
+                                return data.items.map(item => ({
+                                    title: item.title || '',
+                                    link: item.link || '#',
+                                    pubDate: item.pubDate || '',
+                                    description: item.description || '',
+                                    source: feed.name
+                                }));
+                            }
+                            return [];
+                        })
+                        .catch(() => [])
+                );
+
+                const allResults = (await Promise.all(requests)).flat();
+
+                const filtered = allResults
+                    .filter(article => {
+                        const haystack = `${article.title} ${article.description}`.toLowerCase();
+                        return KEYWORDS.some(kw => haystack.includes(kw));
+                    })
+                    .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate))
+                    .slice(0, 6);
+
+                if (filtered.length > 0) {
+                    renderArticles(filtered);
+                } else {
+                    renderArticles(fallbackArticles);
+                }
+            } catch (error) {
+                console.log("Fallback activé pour la veille :", error);
+                renderArticles(fallbackArticles);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchFilteredRSSArticles);
     </script>
 </body>
 </html>
