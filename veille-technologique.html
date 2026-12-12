@@ -244,7 +244,88 @@
             font-size: 0.95rem;
         }
 
-        /* AUTOMATIC ARTICLES FEED (PULL) */
+        /* FICHES ANALYSÉES (MÉTHODE PULL) */
+        .pull-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .pull-card {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .pull-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .pull-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.8rem;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .pull-source-badge {
+            background-color: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            color: var(--accent-blue);
+            padding: 0.2rem 0.65rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .pull-date {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .pull-card h3 {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .pull-summary {
+            font-size: 0.92rem;
+            color: #d1d5db;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .sisr-impact {
+            background-color: rgba(16, 185, 129, 0.08);
+            border-left: 3px solid #10b981;
+            padding: 0.8rem 1rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.88rem;
+            color: #e5e7eb;
+            margin-bottom: 1.2rem;
+        }
+
+        .sisr-impact strong {
+            color: #34d399;
+            display: block;
+            margin-bottom: 0.2rem;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* AUTOMATIC ARTICLES FEED (MÉTHODE PUSH) */
         .feed-header {
             display: flex;
             justify-content: space-between;
@@ -402,6 +483,9 @@
             .page-header h1 {
                 font-size: 1.8rem;
             }
+            .pull-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -467,11 +551,113 @@
             </div>
         </div>
 
-        <!-- 3/ RESSOURCES ET OUTILS -->
+        <!-- 3/ ARTICLES ANALYSÉS (MÉTHODE PULL) -->
         <div class="section-card">
-            <h2><i class="fa-solid fa-wrench"></i> 3 / Sources et outils de veille (Méthode PULL)</h2>
+            <h2><i class="fa-solid fa-magnifying-glass-chart"></i> 3 / Sélection et analyse d'articles clés (Méthode PULL)</h2>
             <p>
-                Pour limiter le bruit et conserver des informations techniques pertinentes pour l'infrastructure et la cybersécurité, la veille repose sur des flux RSS spécialisés et un filtrage par mots-clés :
+                Dans le cadre d'une recherche active et ciblée, voici l'analyse de quatre publications majeures illustrant l'impact concret de l'IA sur l'exploitation des failles et la défense des infrastructures :
+            </p>
+
+            <div class="pull-grid">
+                <!-- ARTICLE 1 -->
+                <article class="pull-card">
+                    <div>
+                        <div class="pull-header">
+                            <span class="pull-source-badge">LeMagIT</span>
+                            <span class="pull-date"><i class="fa-regular fa-calendar"></i> Novembre 2026</span>
+                        </div>
+                        <h3>Les agents IA autonomes utilisés pour la découverte et l'exploitation de failles</h3>
+                        <p class="pull-summary">
+                            L'essor des frameworks agentiques offensifs (comme Artex) marque un tournant : les attaquants utilisent désormais des agents autonomes capables d'enchaîner reconnaissance, écriture d'exploits et tests d'intrusion sans intervention humaine constante.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="sisr-impact">
+                            <strong><i class="fa-solid fa-server"></i> Impact infrastructure SISR</strong>
+                            Réduction drastique du délai entre la publication d'une CVE et son exploitation active → nécessité d'automatiser le <em>patch management</em> et d'appliquer du <em>virtual patching</em> sur les pare-feux/WAF.
+                        </div>
+                        <a href="https://www.lemagit.fr/" target="_blank" rel="noopener noreferrer" class="article-link">
+                            Consulter la source <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- ARTICLE 2 -->
+                <article class="pull-card">
+                    <div>
+                        <div class="pull-header">
+                            <span class="pull-source-badge">Google Project Zero & Anthropic</span>
+                            <span class="pull-date"><i class="fa-regular fa-calendar"></i> Novembre 2026</span>
+                        </div>
+                        <h3>Le raccourcissement des délais de divulgation face à la vitesse de l'IA</h3>
+                        <p class="pull-summary">
+                            La règle historique des 90 jours accordés aux éditeurs avant la divulgation publique d'une faille est remise en question, car les modèles d'IA permettent désormais aux chercheurs comme aux attaquants de redécouvrir les vulnérabilités bien plus vite.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="sisr-impact">
+                            <strong><i class="fa-solid fa-server"></i> Impact infrastructure SISR</strong>
+                            La fenêtre d'exposition des serveurs et applicatifs se réduit : les administrateurs doivent prioriser les failles critiques exposées sur Internet et renforcer la segmentation réseau.
+                        </div>
+                        <a href="https://googleprojectzero.blogspot.com/" target="_blank" rel="noopener noreferrer" class="article-link">
+                            Consulter la source <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- ARTICLE 3 -->
+                <article class="pull-card">
+                    <div>
+                        <div class="pull-header">
+                            <span class="pull-source-badge">ANSSI / cyber.gouv.fr</span>
+                            <span class="pull-date"><i class="fa-regular fa-calendar"></i> 4 Décembre 2026</span>
+                        </div>
+                        <h3>Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie</h3>
+                        <p class="pull-summary">
+                            L'Agence nationale de la sécurité des systèmes d'information publie une analyse officielle évaluant l'effet des récentes avancées en intelligence artificielle sur la robustesse des mécanismes cryptographiques et les normes de sécurité.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="sisr-impact">
+                            <strong><i class="fa-solid fa-server"></i> Impact infrastructure SISR</strong>
+                            Suivi des recommandations officielles françaises pour maintenir à jour les protocoles de chiffrement (TLS, VPN, certificats) et anticiper les évolutions normatives du SI.
+                        </div>
+                        <a href="https://cyber.gouv.fr/" target="_blank" rel="noopener noreferrer" class="article-link">
+                            Consulter la source <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- ARTICLE 4 -->
+                <article class="pull-card">
+                    <div>
+                        <div class="pull-header">
+                            <span class="pull-source-badge">LeMagIT</span>
+                            <span class="pull-date"><i class="fa-regular fa-calendar"></i> Octobre / Novembre 2026</span>
+                        </div>
+                        <h3>L'automatisation de la défense dans les SOC pour contrer le volume d'attaques</h3>
+                        <p class="pull-summary">
+                            Face à l'augmentation du volume et de la vitesse des attaques automatisées, les centres opérationnels de sécurité (SOC) intègrent l'IA pour accélérer le triage des alertes, corréler les événements et sécuriser la chaîne logistique logicielle.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="sisr-impact">
+                            <strong><i class="fa-solid fa-server"></i> Impact infrastructure SISR</strong>
+                            Les antivirus classiques à signatures sont dépassés ; le déploiement de sondes EDR/XDR et de SIEM capables d'analyser les comportements anormaux en temps réel devient indispensable.
+                        </div>
+                        <a href="https://www.lemagit.fr/" target="_blank" rel="noopener noreferrer" class="article-link">
+                            Consulter la source <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- 4/ RESSOURCES ET OUTILS -->
+        <div class="section-card">
+            <h2><i class="fa-solid fa-wrench"></i> 4 / Sources et outils de collecte automatisée (Méthode PUSH)</h2>
+            <p>
+                En complément de mes recherches ciblées, j'utilise une collecte automatisée via des flux RSS spécialisés et un filtrage par mots-clés pour recevoir directement les alertes et actualités techniques pertinentes :
             </p>
 
             <div class="tools-grid">
@@ -506,12 +692,12 @@
             </div>
         </div>
 
-        <!-- FLUX D'ARTICLES AUTOMATIQUES FILTRÉS (PULL) -->
+        <!-- FLUX D'ARTICLES AUTOMATIQUES FILTRÉS (MÉTHODE PUSH) -->
         <div style="margin-top: 3rem;">
             <div class="feed-header">
                 <div>
-                    <h2 style="font-size: 1.5rem; font-weight:700; color:#fff;">Dernières actualités filtrées</h2>
-                    <p style="color:var(--text-muted); font-size:0.9rem;">Articles récupérés via les flux RSS spécialisés et filtrés sur l'IA, l'automatisation et la cybersécurité.</p>
+                    <h2 style="font-size: 1.5rem; font-weight:700; color:#fff;">Flux d'actualités automatisé (Méthode PUSH)</h2>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Articles remontés automatiquement via les flux RSS spécialisés et filtrés sur l'IA, l'automatisation et la cybersécurité.</p>
                 </div>
                 <div class="feed-badge">
                     <i class="fa-solid fa-circle-dot"></i> Flux RSS filtré actif
